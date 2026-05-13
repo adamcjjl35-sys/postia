@@ -8,570 +8,311 @@
 <style>
   :root {
     --navy: #0a0f2e;
-    --deep: #080c24;
     --blue: #1a3a8f;
     --accent: #3d6bff;
     --bright: #5d8aff;
-    --glow: #4f78ff;
     --white: #f0f4ff;
     --muted: #8898cc;
     --card: rgba(255,255,255,0.04);
     --border: rgba(93,138,255,0.15);
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--navy);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* Background mesh */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(61,107,255,0.18) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(29,60,160,0.15) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(10,15,46,0) 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Grid pattern */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(93,138,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(93,138,255,0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 20px 80px;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Header */
-  header {
-    text-align: center;
-    padding: 60px 0 48px;
-    animation: fadeDown 0.7s ease both;
-  }
-
-  .logo-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(61,107,255,0.12);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 6px 16px 6px 10px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--bright);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-
-  .logo-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--glow);
-    animation: pulse 2s ease infinite;
-  }
-
-  h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(36px, 8vw, 56px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin-bottom: 16px;
-  }
-
-  h1 span {
-    background: linear-gradient(135deg, #fff 0%, var(--bright) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .subtitle {
-    font-size: 16px;
-    color: var(--muted);
-    line-height: 1.6;
-    font-weight: 300;
-    max-width: 420px;
-    margin: 0 auto;
-  }
-
-  /* Card */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 32px;
-    backdrop-filter: blur(12px);
-    animation: fadeUp 0.7s ease 0.2s both;
-  }
-
-  .card-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .input-group {
-    margin-bottom: 16px;
-  }
-
-  input[type="text"] {
-    width: 100%;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 18px;
-    font-size: 15px;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--white);
-    outline: none;
-    transition: all 0.2s ease;
-  }
-
-  input[type="text"]::placeholder { color: rgba(136,152,204,0.5); }
-
-  input[type="text"]:focus {
-    border-color: var(--accent);
-    background: rgba(61,107,255,0.08);
-    box-shadow: 0 0 0 3px rgba(61,107,255,0.12);
-  }
-
-  .btn {
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, var(--accent), var(--blue));
-    border: none;
-    border-radius: 12px;
-    color: white;
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-    margin-top: 8px;
-  }
-
-  .btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .btn:hover::before { opacity: 1; }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(61,107,255,0.35); }
-  .btn:active { transform: translateY(0); }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-  /* Loader */
-  .loader {
-    display: none;
-    text-align: center;
-    padding: 40px 0;
-    animation: fadeUp 0.3s ease both;
-  }
-
-  .loader.active { display: block; }
-
-  .loader-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .loader-dots span {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    animation: bounce 1.2s ease infinite;
-  }
-
-  .loader-dots span:nth-child(2) { animation-delay: 0.15s; }
-  .loader-dots span:nth-child(3) { animation-delay: 0.3s; }
-
-  .loader-text {
-    font-size: 13px;
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  /* Posts */
-  .posts-section {
-    display: none;
-    margin-top: 28px;
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .posts-section.active { display: block; }
-
-  .posts-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-
-  .posts-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--bright);
-  }
-
-  .posts-count {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .post-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 12px;
-    transition: all 0.2s ease;
-    position: relative;
-  }
-
-  .post-card:hover {
-    border-color: rgba(93,138,255,0.3);
-    background: rgba(61,107,255,0.06);
-  }
-
-  .post-number {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .post-number::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .post-text {
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(240,244,255,0.85);
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .copy-btn {
-    margin-top: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(61,107,255,0.1);
-    border: 1px solid rgba(61,107,255,0.2);
-    border-radius: 8px;
-    padding: 7px 14px;
-    font-size: 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    color: var(--bright);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .copy-btn:hover {
-    background: rgba(61,107,255,0.2);
-    border-color: rgba(61,107,255,0.4);
-  }
-
-  .copy-btn.copied {
-    background: rgba(34,197,94,0.1);
-    border-color: rgba(34,197,94,0.3);
-    color: #4ade80;
-  }
-
-  /* Error */
-  .error-box {
-    display: none;
-    background: rgba(239,68,68,0.08);
-    border: 1px solid rgba(239,68,68,0.2);
-    border-radius: 12px;
-    padding: 14px 18px;
-    font-size: 13px;
-    color: #fca5a5;
-    margin-top: 16px;
-    text-align: center;
-  }
-
-  .error-box.active { display: block; }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    margin-top: 48px;
-    font-size: 12px;
-    color: rgba(136,152,204,0.4);
-    animation: fadeUp 0.7s ease 0.4s both;
-  }
-
-  /* Animations */
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--glow); }
-    50% { opacity: 0.5; box-shadow: 0 0 4px var(--glow); }
-  }
-
-  @keyframes bounce {
-    0%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-10px); }
-  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--navy); color:var(--white); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(61,107,255,0.18) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(29,60,160,0.15) 0%, transparent 60%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(93,138,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(93,138,255,0.04) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; z-index:0; }
+  .container { max-width:680px; margin:0 auto; padding:0 20px 80px; position:relative; z-index:1; }
+  header { text-align:center; padding:50px 0 40px; animation:fadeDown 0.7s ease both; }
+  .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(61,107,255,0.12); border:1px solid var(--border); border-radius:100px; padding:6px 16px 6px 10px; font-size:12px; font-weight:500; color:var(--bright); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:24px; }
+  .dot { width:6px; height:6px; background:var(--accent); border-radius:50%; box-shadow:0 0 8px var(--accent); animation:pulse 2s ease infinite; }
+  h1 { font-family:'Syne',sans-serif; font-size:clamp(36px,8vw,56px); font-weight:800; line-height:1.05; letter-spacing:-0.03em; margin-bottom:16px; }
+  h1 span { background:linear-gradient(135deg,#fff 0%,var(--bright) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .sub { font-size:16px; color:var(--muted); line-height:1.6; font-weight:300; max-width:420px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px; backdrop-filter:blur(12px); margin-bottom:14px; animation:fadeUp 0.7s ease 0.2s both; }
+  .lbl { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; display:block; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  input { width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:12px; padding:13px 16px; font-size:15px; font-family:'DM Sans',sans-serif; color:var(--white); outline:none; transition:all 0.2s; }
+  input::placeholder { color:rgba(136,152,204,0.5); }
+  input:focus { border-color:var(--accent); background:rgba(61,107,255,0.08); box-shadow:0 0 0 3px rgba(61,107,255,0.12); }
+  .chips { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .chip { display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:10px 12px; cursor:pointer; transition:all 0.2s; font-size:12px; color:var(--muted); user-select:none; }
+  .chip:hover { border-color:rgba(93,138,255,0.3); color:var(--white); }
+  .chip.on { background:rgba(61,107,255,0.12); border-color:var(--accent); color:var(--white); }
+  .chk { width:15px; height:15px; border:1.5px solid var(--muted); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:9px; transition:all 0.2s; }
+  .chip.on .chk { background:var(--accent); border-color:var(--accent); }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .optbox { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .pill { padding:5px 11px; border-radius:100px; border:1px solid var(--border); font-size:12px; font-family:'DM Sans',sans-serif; color:var(--muted); cursor:pointer; transition:all 0.2s; background:transparent; }
+  .pill:hover { color:var(--white); border-color:rgba(93,138,255,0.4); }
+  .pill.on { background:rgba(61,107,255,0.15); border-color:var(--accent); color:var(--white); }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  .btn { padding:15px; border:none; border-radius:12px; color:white; font-family:'Syne',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.02em; cursor:pointer; transition:all 0.2s; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 8px 30px rgba(61,107,255,0.35); }
+  .btn:active { transform:translateY(0); }
+  .btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+  .btn-3 { background:linear-gradient(135deg,var(--accent),var(--blue)); }
+  .btn-30 { background:linear-gradient(135deg,#7c3aed,var(--accent)); }
+  .err { display:none; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); border-radius:12px; padding:12px 16px; font-size:13px; color:#fca5a5; text-align:center; }
+  .err.on { display:block; }
+  .loader { display:none; text-align:center; padding:36px 0; }
+  .loader.on { display:block; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-bottom:14px; }
+  .dots span { width:8px; height:8px; background:var(--accent); border-radius:50%; animation:bounce 1.2s ease infinite; }
+  .dots span:nth-child(2) { animation-delay:.15s; }
+  .dots span:nth-child(3) { animation-delay:.3s; }
+  .lmsg { font-size:13px; color:var(--muted); font-style:italic; }
+  .results { display:none; margin-top:20px; }
+  .results.on { display:block; animation:fadeUp 0.5s ease both; }
+  .rh { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .rt { font-family:'Syne',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--bright); }
+  .pc { font-size:12px; color:var(--muted); }
+  .pcard { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:10px; transition:all 0.2s; }
+  .pcard:hover { border-color:rgba(93,138,255,0.3); }
+  .pnum { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .pnum::after { content:''; flex:1; height:1px; background:var(--border); }
+  .ptxt { font-size:14px; line-height:1.7; color:rgba(240,244,255,0.85); white-space:pre-wrap; word-break:break-word; }
+  .cbtn { margin-top:12px; display:inline-flex; align-items:center; gap:6px; background:rgba(61,107,255,0.1); border:1px solid rgba(61,107,255,0.2); border-radius:8px; padding:6px 12px; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:500; color:var(--bright); cursor:pointer; transition:all 0.2s; }
+  .cbtn:hover { background:rgba(61,107,255,0.2); }
+  .cbtn.ok { background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.3); color:#4ade80; }
+  footer { text-align:center; margin-top:40px; font-size:12px; color:rgba(136,152,204,0.4); }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 8px var(--accent)} 50%{box-shadow:0 0 3px var(--accent)} }
+  @keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-10px)} }
 </style>
 </head>
 <body>
 <div class="container">
 
   <header>
-    <div class="logo-badge">
-      <div class="logo-dot"></div>
-      Propulsé par l'IA
-    </div>
+    <div class="badge"><div class="dot"></div>Propulsé par l'IA</div>
     <h1><span>PostIA</span></h1>
-    <p class="subtitle">Générez 3 posts Instagram professionnels en quelques secondes, adaptés à votre métier.</p>
+    <p class="sub">Générez des posts Instagram professionnels en quelques secondes, adaptés à votre métier.</p>
   </header>
 
   <div class="card">
-    <div class="input-group">
-      <div class="card-label">🔑 Votre clé API Anthropic</div>
-      <input type="password" id="apikey" placeholder="sk-ant-api03-..." />
+    <span class="lbl">🔑 Clé API Anthropic</span>
+    <input type="password" id="apikey" placeholder="sk-ant-api03-..." style="margin-bottom:14px" />
+    <div class="row2">
+      <div>
+        <span class="lbl">Votre métier</span>
+        <input type="text" id="metier" placeholder="Ex : coiffeur, kiné…" />
+      </div>
+      <div>
+        <span class="lbl">Votre ville</span>
+        <input type="text" id="ville" placeholder="Ex : Lyon, Paris…" />
+      </div>
     </div>
-    <div class="input-group">
-      <div class="card-label">Votre métier</div>
-      <input type="text" id="metier" placeholder="Ex : coiffeur, tatoueur, coach sportif…" />
-    </div>
-    <div class="input-group">
-      <div class="card-label">Votre ville</div>
-      <input type="text" id="ville" placeholder="Ex : Paris, Lyon, Marseille…" />
-    </div>
-    <button class="btn" id="generateBtn" onclick="generatePosts()">
-      ✨ Générer mes 3 posts Instagram
-    </button>
-    <div class="error-box" id="errorBox"></div>
   </div>
+
+  <div class="card">
+    <span class="lbl" style="margin-bottom:12px">📌 Types de posts</span>
+    <div class="chips" id="chips">
+      <div class="chip on" data-val="Conseil pratique du métier"><div class="chk">✓</div>💡 Conseils pratiques</div>
+      <div class="chip on" data-val="Témoignage client"><div class="chk">✓</div>💬 Témoignages</div>
+      <div class="chip" data-val="Promotion ou réduction"><div class="chk"></div>🎁 Promotions</div>
+      <div class="chip on" data-val="Présentation d'un service"><div class="chk">✓</div>🌟 Mes services</div>
+      <div class="chip" data-val="Coulisses et avant-après"><div class="chk"></div>📸 Coulisses</div>
+      <div class="chip" data-val="Question engageante"><div class="chk"></div>❓ Questions</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="lbl" style="margin-bottom:12px">⚙️ Personnalisation</span>
+    <div class="opts">
+      <div class="optbox">
+        <span class="lbl">🎭 Ton</span>
+        <div class="pills" id="ton">
+          <button class="pill on" data-val="professionnel">Pro</button>
+          <button class="pill" data-val="décontracté">Casual</button>
+          <button class="pill" data-val="humoristique">Fun</button>
+          <button class="pill" data-val="inspirant">Inspirant</button>
+        </div>
+      </div>
+      <div class="optbox">
+        <span class="lbl">📏 Longueur</span>
+        <div class="pills" id="longueur">
+          <button class="pill" data-val="court (50-80 mots)">Court</button>
+          <button class="pill on" data-val="moyen (100-150 mots)">Moyen</button>
+          <button class="pill" data-val="long (180-250 mots)">Long</button>
+        </div>
+      </div>
+      <div class="optbox">
+        <span class="lbl">😊 Emojis</span>
+        <div class="pills" id="emojis">
+          <button class="pill" data-val="sans emojis">Aucun</button>
+          <button class="pill on" data-val="avec quelques emojis">Peu</button>
+          <button class="pill" data-val="avec beaucoup d'emojis">Beaucoup</button>
+        </div>
+      </div>
+      <div class="optbox">
+        <span class="lbl">📢 Appel à l'action</span>
+        <div class="pills" id="cta">
+          <button class="pill on" data-val="inciter à réserver">Réserver</button>
+          <button class="pill" data-val="inciter à appeler">Appeler</button>
+          <button class="pill" data-val="inciter à commenter">Commenter</button>
+          <button class="pill" data-val="sans appel à l'action">Aucun</button>
+        </div>
+      </div>
+    </div>
+    <span class="lbl">🎁 Offre spéciale <span style="color:rgba(136,152,204,0.4);font-size:10px;text-transform:none;letter-spacing:0">(optionnel)</span></span>
+    <input type="text" id="offre" placeholder="Ex : -20% ce mois-ci, forfait découverte à 30€…" />
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-3" id="btn3" onclick="go(3)">✨ 3 posts</button>
+    <button class="btn btn-30" id="btn30" onclick="go(30)">🚀 30 posts</button>
+  </div>
+
+  <div class="err" id="err"></div>
 
   <div class="loader" id="loader">
-    <div class="loader-dots">
-      <span></span><span></span><span></span>
-    </div>
-    <p class="loader-text">L'IA rédige vos posts…</p>
+    <div class="dots"><span></span><span></span><span></span></div>
+    <p class="lmsg" id="lmsg">L'IA rédige vos posts…</p>
   </div>
 
-  <div class="posts-section" id="postsSection">
-    <div class="posts-header">
-      <div class="posts-title">Vos posts prêts à publier</div>
-      <div class="posts-count" id="postsCount"></div>
+  <div class="results" id="results">
+    <div class="rh">
+      <div class="rt">Vos posts prêts à publier</div>
+      <div class="pc" id="pc"></div>
     </div>
-    <div id="postsContainer"></div>
+    <div id="rc"></div>
   </div>
 
-  <footer>PostIA © 2026 — Généré avec Claude AI</footer>
-
+  <footer>PostIA © 2026 — Propulsé par Claude AI</footer>
 </div>
 
 <script>
-async function generatePosts() {
-  const apiKey = document.getElementById('apikey').value.trim();
-  const metier = document.getElementById('metier').value.trim();
-  const ville = document.getElementById('ville').value.trim();
-  const btn = document.getElementById('generateBtn');
-  const loader = document.getElementById('loader');
-  const postsSection = document.getElementById('postsSection');
-  const errorBox = document.getElementById('errorBox');
+// Chips toggle
+document.querySelectorAll('#chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    c.classList.toggle('on');
+    c.querySelector('.chk').textContent = c.classList.contains('on') ? '✓' : '';
+  });
+});
 
-  // Validation
-  if (!apiKey) {
-    showError('Veuillez entrer votre clé API Anthropic 🔑');
-    return;
-  }
-  if (!metier || !ville) {
-    showError('Veuillez remplir votre métier et votre ville 😊');
-    return;
-  }
+// Pills
+document.querySelectorAll('.pills').forEach(g => {
+  g.querySelectorAll('.pill').forEach(p => {
+    p.addEventListener('click', () => {
+      g.querySelectorAll('.pill').forEach(x => x.classList.remove('on'));
+      p.classList.add('on');
+    });
+  });
+});
 
-  // Reset UI
-  errorBox.classList.remove('active');
-  postsSection.classList.remove('active');
-  loader.classList.add('active');
-  btn.disabled = true;
-  btn.textContent = 'Génération en cours…';
+const $ = id => document.getElementById(id);
+const pill = id => { const el = document.querySelector('#'+id+' .pill.on'); return el ? el.dataset.val : ''; };
+const chips = () => Array.from(document.querySelectorAll('#chips .chip.on')).map(c => c.dataset.val);
 
-  const prompt = `Tu es un expert en social media marketing pour les indépendants et petites entreprises françaises.
+function erreur(msg) { const e = $('err'); e.textContent = msg; e.classList.add('on'); }
+function clearErr() { $('err').classList.remove('on'); }
 
-Génère exactement 3 posts Instagram professionnels et engageants pour :
+async function go(n) {
+  clearErr();
+  const apiKey = $('apikey').value.trim();
+  const metier = $('metier').value.trim();
+  const ville  = $('ville').value.trim();
+  const offre  = $('offre').value.trim();
+  const types  = chips();
+
+  if (!apiKey) return erreur('Veuillez entrer votre clé API Anthropic 🔑');
+  if (!metier) return erreur('Veuillez entrer votre métier 😊');
+  if (!ville)  return erreur('Veuillez entrer votre ville 😊');
+  if (!types.length) return erreur('Choisissez au moins un type de post 😊');
+
+  $('btn3').disabled = $('btn30').disabled = true;
+  $('lmsg').textContent = n === 30 ? '⏳ Génération de 30 posts… (30-60 secondes)' : "L'IA rédige vos posts…";
+  $('loader').classList.add('on');
+  $('results').classList.remove('on');
+
+  const typesStr = types.join(', ');
+  const offreStr = offre ? `- Inclus cette offre spéciale dans un des posts : ${offre}` : '';
+
+  const prompt = `Tu es un expert en social media marketing pour les indépendants français.
+
+Génère exactement ${n} posts Instagram professionnels pour :
 - Métier : ${metier}
 - Ville : ${ville}
 
-Règles strictes :
-- Chaque post doit être unique et avoir un angle différent (ex: conseil pratique, témoignage client, promotion)
-- Utilise un ton chaleureux, authentique et professionnel
-- Inclus des emojis pertinents
-- Termine chaque post par 5 hashtags pertinents
-- Chaque post fait entre 80 et 150 mots
-- Adapte le contenu au métier et à la ville mentionnés
+Types à alterner : ${typesStr}
 
-Réponds UNIQUEMENT avec un objet JSON valide, sans markdown, sans backticks, sans texte avant ou après :
-{"posts": ["post1 complet ici", "post2 complet ici", "post3 complet ici"]}`;
+Règles STRICTES :
+- Ton : ${pill('ton')}
+- Longueur : ${pill('longueur')}
+- Emojis : ${pill('emojis')}
+- Appel à l'action : ${pill('cta')}
+${offreStr}
+- Intègre la ville CONCRÈTEMENT dans chaque post (quartier, place, rue emblématique de ${ville})
+- Chaque post unique et différent
+- 5 hashtags pertinents à la fin de chaque post
+- Ne génère JAMAIS de promotions si ce type n'est pas demandé
+
+Réponds UNIQUEMENT avec ce JSON valide, sans markdown ni backticks :
+{"posts":["post1","post2"]}`;
 
   try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 1000,
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 8000,
         messages: [{ role: 'user', content: prompt }]
       })
     });
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(`API ${response.status}: ${JSON.stringify(errData)}`);
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      throw new Error('Erreur ' + res.status + ' : ' + (e.error?.message || JSON.stringify(e)));
     }
 
-    const data = await response.json();
-    const rawText = data.content.map(i => i.text || '').join('');
+    const data = await res.json();
+    const raw = data.content.map(i => i.text || '').join('');
 
     let parsed;
-    try {
-      const clean = rawText.replace(/```json|```/g, '').trim();
-      parsed = JSON.parse(clean);
-    } catch(e1) {
-      try {
-        const match = rawText.match(/\{[\s\S]*\}/);
-        if (match) parsed = JSON.parse(match[0]);
-      } catch(e2) {
-        const lines = rawText.split(/\n\n+/).filter(l => l.trim().length > 20);
-        parsed = { posts: lines.slice(0, 3) };
-      }
-    }
+    try { parsed = JSON.parse(raw.replace(/```json|```/g,'').trim()); }
+    catch { const m = raw.match(/\{[\s\S]*\}/); if (m) parsed = JSON.parse(m[0]); }
 
-    if (!parsed || !parsed.posts || parsed.posts.length === 0) throw new Error('Aucun post généré');
+    if (!parsed?.posts?.length) throw new Error('Aucun post reçu');
+    afficher(parsed.posts, metier, ville);
 
-    displayPosts(parsed.posts, metier, ville);
-
-  } catch (err) {
-    console.error('ERREUR COMPLETE:', err);
-    showError('Erreur : ' + err.message);
+  } catch(e) {
+    console.error(e);
+    erreur('Erreur : ' + e.message);
   } finally {
-    loader.classList.remove('active');
-    btn.disabled = false;
-    btn.textContent = '✨ Générer mes 3 posts Instagram';
+    $('btn3').disabled = $('btn30').disabled = false;
+    $('loader').classList.remove('on');
   }
 }
 
-function displayPosts(posts, metier, ville) {
-  const container = document.getElementById('postsContainer');
-  const postsSection = document.getElementById('postsSection');
-  const postsCount = document.getElementById('postsCount');
-
-  postsCount.textContent = `${posts.length} posts pour ${metier} à ${ville}`;
-  container.innerHTML = '';
-
-  posts.forEach((post, i) => {
-    const card = document.createElement('div');
-    card.className = 'post-card';
-    card.style.animationDelay = `${i * 0.1}s`;
-
-    card.innerHTML = `
-      <div class="post-number">Post ${i + 1}</div>
-      <div class="post-text">${escapeHtml(post)}</div>
-      <button class="copy-btn" onclick="copyPost(this, ${i})">
-        📋 Copier ce post
-      </button>
-    `;
-    container.appendChild(card);
+function afficher(posts, metier, ville) {
+  $('pc').textContent = posts.length + ' posts · ' + metier + ' à ' + ville;
+  $('rc').innerHTML = '';
+  posts.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'pcard';
+    d.innerHTML = `<div class="pnum">Post ${i+1}</div>
+      <div class="ptxt">${p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+      <button class="cbtn" onclick="copier(this,${i})">📋 Copier</button>`;
+    $('rc').appendChild(d);
   });
-
-  postsSection.classList.add('active');
-  postsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('results').classList.add('on');
+  $('results').scrollIntoView({behavior:'smooth'});
 }
 
-function copyPost(btn, index) {
-  const cards = document.querySelectorAll('.post-card');
-  const text = cards[index].querySelector('.post-text').textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = '✅ Copié !';
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.textContent = '📋 Copier ce post';
-      btn.classList.remove('copied');
-    }, 2000);
+function copier(btn, i) {
+  const t = document.querySelectorAll('.ptxt')[i].textContent;
+  navigator.clipboard.writeText(t).then(() => {
+    btn.textContent = '✅ Copié !'; btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = '📋 Copier'; btn.classList.remove('ok'); }, 2000);
   });
 }
-
-function showError(msg) {
-  const errorBox = document.getElementById('errorBox');
-  errorBox.textContent = msg;
-  errorBox.classList.add('active');
-}
-
-function escapeHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-// Enter key support
-document.addEventListener('keydown', e => {
-  if (e.key === 'Enter') generatePosts();
-});
 </script>
 </body>
 </html>
